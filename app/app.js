@@ -8,6 +8,13 @@
   }
   var main = document.getElementById("main");
   var sidebar = document.getElementById("sidebar");
+  var APP_BASE = window.DE_APP_BASE || "";
+  var STATIC_ROUTE = window.DE_STATIC_ROUTE || "";
+  if (main.classList.contains("static-ssr")) {
+    main.classList.remove("static-ssr");
+    sidebar.classList.remove("static-ssr");
+    document.documentElement.classList.remove("js-ssr");
+  }
   var searchInput = document.getElementById("searchInput");
   var statusText = document.getElementById("statusText");
   var statusCount = document.getElementById("statusCount");
@@ -53,7 +60,7 @@
   }
   function image(path, cls, alt) {
     if (!path) return "";
-    return '<img class="' + cls + '" src="' + esc(path) + '" alt="' + esc(alt || "") + '" onerror="this.style.display=\'none\'">';
+    return '<img class="' + cls + '" src="' + esc(APP_BASE + path) + '" alt="' + esc(alt || "") + '" onerror="this.style.display=\'none\'">';
   }
   function status(text, count) { statusText.textContent = text || "就绪"; statusCount.textContent = count == null ? "" : "条目：" + Number(count).toLocaleString("zh-CN"); }
   function applyPrefs() {
@@ -76,7 +83,7 @@
     try { localStorage.setItem("disco-theme", t); } catch (e) {}
   }
   function currentRoute() {
-    var raw = location.hash.replace(/^#/, "") || "home";
+    var raw = location.hash.replace(/^#/, "") || STATIC_ROUTE || "home";
     var parts = raw.split("?");
     var path = parts[0];
     var query = new URLSearchParams(parts[1] || "");
@@ -123,7 +130,7 @@
     }
     function category(route,icon,title,count,links,activeNames,portrait){
       var selected=activeNames.indexOf(active)>=0;
-      return '<section class="cat'+(selected?' active':'')+'"><a class="catname" href="#'+esc(route)+'"><span class="cat-icon'+(portrait?' portrait':'')+'"><img src="'+esc(icon)+'" alt=""></span><span class="cat-label">'+esc(title)+'</span></a><div class="links">'+links+'</div></section>';
+      return '<section class="cat'+(selected?' active':'')+'"><a class="catname" href="#'+esc(route)+'"><span class="cat-icon'+(portrait?' portrait':'')+'"><img src="'+esc(APP_BASE+icon)+'" alt=""></span><span class="cat-label">'+esc(title)+'</span></a><div class="links">'+links+'</div></section>';
     }
     var html='<div class="col-title">选择一个类别</div>',links='';
     topLocs.forEach(function(l){var label=display(l.name)+(english(l.name)&&english(l.name)!==display(l.name)?' · '+english(l.name):'');links+=sideLink('location/'+encodeURIComponent(l.name.en),label);});
@@ -150,12 +157,12 @@
   function home() {
     var s=C.stats;
     var html=crumb([{label:'主页'}])+heading('极乐迪斯科文案库','The Final Cut · 游戏原始文本 · 官方简体中文与英文对照');
-    html+='<div class="notice home-notice"><img class="notice-icon" src="assets/icons/xp-warning.svg" alt=""><div class="notice-text">馆藏文案来源于游戏数据库与官方语言包。该网站仅用于收录、查找思维、对话、物品等文案，不提供游戏攻略帮助。<br>总而言之，如果你还不希望被剧透，请先不要访问此网站。</div></div>';
+    html+='<div class="notice home-notice"><img class="notice-icon" src="'+APP_BASE+'assets/icons/xp-warning.svg" alt=""><div class="notice-text">馆藏文案来源于游戏数据库与官方语言包。该网站仅用于收录、查找思维、对话、物品等文案，不提供游戏攻略帮助。<br>总而言之，如果你还不希望被剧透，请先不要访问此网站。</div></div>';
     html+='<div class="stat-grid">';
     html+=stat('地点名称',s.areas,'areas')+stat('任务',s.tasks,'tasks')+stat('对话组',s.locations,'locations')+stat('场景交互点',s.orbGroups,'orbs')+stat('角色',s.characters,'actors')+stat('可对话物体',s.interactables,'interactables')+stat('其他',s.otherActors,'other-actors')+stat('技能',s.skills,'skills')+stat('思维',s.thoughts,'thoughts')+stat('物品',s.items,'items')+stat('结局报刊',s.newspapers,'newspapers')+stat('彩蛋文本',s.easterEggs,'eastereggs')+'</div>';
     html+='<div class="rblock"><div class="rh">浏览馆藏</div><div class="task-list">';
     html+=task('tasks','按任务浏览说明与子任务')+task('locations','按对话组浏览会话')+task('orbs','浏览场景交互点（含检视说明）')+task('eastereggs','浏览彩蛋文本')+task('actors','按角色浏览')+task('interactables','浏览可对话物体与环境文本')+task('other-actors','浏览其他游戏记录')+task('conversations','查看全部会话')+task('thoughts','查看思维描述与全部加成')+task('items','查看物品文案')+task('search','全文搜索中文与英文')+'</div></div>';
-    html+='<div class="rblock"><div class="rh">数据导出</div><div class="notice"><a href="export/core.json">分类索引与结构化文案（JSON）</a><br><a href="export/dialogues.jsonl.gz">全部对话文本（JSONL，gzip 压缩）</a></div></div>';
+    html+='<div class="rblock"><div class="rh">数据导出</div><div class="notice"><a href="'+APP_BASE+'export/core.json">分类索引与结构化文案（JSON）</a><br><a href="'+APP_BASE+'export/dialogues.jsonl.gz">全部对话文本（JSONL，gzip 压缩）</a></div></div>';
     main.innerHTML=html;status('就绪',s.dialogueEntries+s.conversations+s.actors+s.thoughts+s.items);
   }
   function stat(label,value,route){return '<a class="stat-card" data-route="'+route+'" href="#'+esc(route)+'"><strong>'+Number(value).toLocaleString('zh-CN')+'</strong><span>'+esc(label)+'</span></a>';}
@@ -224,7 +231,7 @@
     sliced.rows.forEach(function(c){var parts=[display(c.location),english(c.title)];if(taskOnly&&c.subtasks.length)parts.push(c.subtasks.length+' 个子任务');var sub=parts.filter(function(x,i){return x&&x!==display(c.title)&&parts.indexOf(x)===i;}).join(' · ');html+=record(display(c.title),sub,'conv/'+c.id,'',countLabel(c));});main.innerHTML=html+'</div>'+pager(rows.length,60,sliced.page,r.raw);status(label,rows.length);
   }
   function loadScript(src){
-    return new Promise(function(resolve,reject){var s=document.createElement('script');s.src=src;s.onload=function(){resolve();};s.onerror=function(){reject(new Error(src));};document.head.appendChild(s);});
+    return new Promise(function(resolve,reject){var s=document.createElement('script');s.src=APP_BASE+src;s.onload=function(){resolve();};s.onerror=function(){reject(new Error(src));};document.head.appendChild(s);});
   }
   function dialogueNodes(rows){
     var nodes=[],byId=new Map();
@@ -432,7 +439,7 @@
   function support(){
     var s=C.stats;var html=crumb([{label:'主页',route:'home'},{label:'支持'}])+heading('数据与来源','站内游戏文案均取自游戏原始文件');
     html+='<table class="about-table"><tr><td>对话英文源</td><td>DialogueDatabase（dialoguebundle）</td></tr><tr><td>对话中文源</td><td>DialoguesLockitChinese（官方简体中文）</td></tr><tr><td>通用英文源</td><td>GeneralLockitEnglish</td></tr><tr><td>通用中文源</td><td>GeneralLockitChinese（官方简体中文）</td></tr><tr><td>条目对应</td><td>按游戏内部文本编号逐条对应（Articy ID / I2 Localization Term）</td></tr><tr><td>未收录内容</td><td>物品数值效果与加成、界面按钮、设置说明、操作教程、字体资源</td></tr><tr><td>思维与单列文本</td><td>53 个思维的研究描述与完成描述、'+s.thoughtBonuses+' 条研究/完成加成；'+C.orphans.length+' 条语言包独立词条</td></tr></table>';
-    html+='<div class="notice">对话中文词条覆盖：'+s.chineseDialogueTermsMatched.toLocaleString('zh-CN')+' / '+s.chineseDialogueTermsTotal.toLocaleString('zh-CN')+'。仅呈现游戏提供的语言版本，缺失处留空。</div><div class="toolbar-row"><a class="xp-btn" href="export/core.json">打开结构化数据</a><a class="xp-btn" href="export/dialogues.jsonl.gz">下载对话 JSONL（gzip）</a></div>';main.innerHTML=html;status('数据与来源');
+    html+='<div class="notice">对话中文词条覆盖：'+s.chineseDialogueTermsMatched.toLocaleString('zh-CN')+' / '+s.chineseDialogueTermsTotal.toLocaleString('zh-CN')+'。仅呈现游戏提供的语言版本，缺失处留空。</div><div class="toolbar-row"><a class="xp-btn" href="'+APP_BASE+'export/core.json">打开结构化数据</a><a class="xp-btn" href="'+APP_BASE+'export/dialogues.jsonl.gz">下载对话 JSONL（gzip）</a></div>';main.innerHTML=html;status('数据与来源');
   }
   function favoritesPage(){
     var rows=Object.keys(favorites).map(function(k){return favorites[k];});var html=crumb([{label:'主页',route:'home'},{label:'收藏夹'}])+heading('收藏夹','保存在本机浏览器');
@@ -560,5 +567,5 @@
   document.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.target===searchInput||e.target.id==='resultQuery')){e.preventDefault();submitSearch();}});
   window.addEventListener('hashchange',render);
   var savedTheme='default';try{savedTheme=localStorage.getItem('disco-theme')||'default';}catch(e){}
-  applyTheme(savedTheme);applyPrefs();render();
+  applyTheme(savedTheme);applyPrefs();render();window.DE_BOOTED=true;
 })();
