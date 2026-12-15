@@ -11,29 +11,67 @@
 <meta property="og:description" content="特里安戈4.46口径手动栓式步枪是属于穷人的狙击步枪。它不是最为可靠的枪械，但是由于极易操控的后坐力，相对还算精准，这样一来，枪手就能快速进行多次连续射击。不过这一支少了个瞄准镜……">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="瑞瓦肖城档案馆">
+<link rel="stylesheet" href="../assets/xp.css">
 <link rel="stylesheet" href="../assets/seo.css">
+<script src="../assets/static.js" defer></script>
 </head>
 <body>
-<header class="site-head">
-  <div class="site-head-inner">
-    <div class="brand">
-      <a class="brand-title" href="../index.html">瑞瓦肖城档案馆</a>
-      <span class="brand-sub">极乐迪斯科 · 全量文案库 · The Final Cut</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5d878"/><stop offset="100%" stop-color="#d8a828"/></linearGradient>
+  </defs>
+  <symbol id="i-forward" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#5aa84a" stroke="#1f5e18"/><path d="M10 6l6 6-6 6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3L3 11h3v9h5v-6h2v6h5v-9h3L12 3z" fill="url(#gold)" stroke="#a07010"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5" fill="url(#gold)" stroke="#a08010"/><line x1="9" y1="3" x2="9" y2="21" stroke="#a08010"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.8.9-5 4.8 1.2 6.8L12 17.5 6.1 20.7l1.2-6.8-5-4.8 6.8-.9L12 2z" fill="url(#gold)" stroke="#a88010"/></symbol>
+</svg>
+<div class="desktop">
+  <main class="window">
+    <div class="titlebar">
+      <span class="ttl"><span class="ic">?</span><span>瑞瓦肖城档案馆 · 极乐迪斯科全量文案库</span></span>
+      <span class="winbtn" title="最小化"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="8" width="8" height="2.4" fill="currentColor"/></svg></span>
+      <span class="winbtn" title="最大化"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      <span class="winbtn close" title="关闭"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>
     </div>
-    <nav class="top-nav" aria-label="站点导航">
-      <a href="../index.html">主页</a>
-      <a href="../index.html#catalog">分类</a>
-      <a class="nav-primary" href="../app/index.html#home">打开交互式档案馆</a>
+    <nav class="toolbar" aria-label="站点导航">
+      <a class="navbtn" href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>主页</a>
+      <a class="navbtn" href="../index.html#catalog"><svg aria-hidden="true"><use href="#i-book"/></svg>索引</a>
+      <a class="navbtn" href="../conversations.html"><svg aria-hidden="true"><use href="#i-forward"/></svg>全部会话</a>
+      <a class="navbtn" href="../tasks.html"><svg aria-hidden="true"><use href="#i-star"/></svg>任务</a>
+      <span class="static-app"><a class="xp-btn" href="../app/index.html#home">打开交互式档案馆</a></span>
     </nav>
-  </div>
-</header>
-<main class="page">
+    <div class="banner">
+      <span class="sl">搜索</span>
+      <form class="searchbox" data-root="../" action="../app/index.html" method="get" onsubmit="return staticGo(this)">
+        <div class="row">
+          <input id="staticSearchInput" name="q" type="text" placeholder="输入中文、英文、角色、物品或思维…" autocomplete="off" aria-label="全文搜索（打开交互式档案馆）">
+          <button class="go" type="submit" title="搜索"><svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="#fff"/></svg></button>
+        </div>
+        <a class="opts" href="../app/index.html#options">设置搜索选项</a>
+      </form>
+      <div class="brand"><div class="b1"><a href="../index.html">瑞瓦肖城档案馆</a></div><div class="b2">极乐迪斯科 · 全量文案库 · The Final Cut</div></div>
+    </div>
+    <div class="content">
+<aside class="leftcol nav-mode" id="sidebar" aria-label="馆藏分类">
+<div class="col-title">选择一个类别</div>
+<section class="cat"><a class="catname" href="../locations.html"><span class="cat-icon"><img src="../assets/side/map_of_martinaise.png" alt=""></span><span class="cat-label">对话 · 按地点</span></a><div class="links"><a href="../locations.html">对话组（39 组）</a><a href="../conversations.html">全部会话</a><a href="../orbs.html">场景交互点（42 组）</a></div></section>
+<section class="cat"><a class="catname" href="../tasks.html"><span class="cat-icon"><img src="../assets/side/lieutenants_notebook.png" alt=""></span><span class="cat-label">任务 · Tasks</span></a><div class="links"><a href="../tasks.html">任务说明与子任务（139）</a><a href="../areas.html">地点名称（20）</a></div></section>
+<section class="cat"><a class="catname" href="../characters.html"><span class="cat-icon portrait"><img src="../assets/side/portrait_you.png" alt=""></span><span class="cat-label">角色 · Characters</span></a><div class="links"><a href="../characters.html">人物（127 位）</a><a href="../interactables.html">可对话物体（167）</a><a href="../other-actors.html">其他（98）</a></div></section>
+<section class="cat"><a class="catname" href="../skills.html"><span class="cat-icon portrait"><img src="../assets/side/portrait_logic.png" alt=""></span><span class="cat-label">技能 · Skills</span></a><div class="links"><a href="../skills.html">技能（24 项）</a><a href="../attributes.html">属性（4 项）</a></div></section>
+<section class="cat"><a class="catname" href="../thoughts.html"><span class="cat-icon"><img src="../assets/side/remote_viewer_icon.png" alt=""></span><span class="cat-label">思维阁 · Thought Cabinet</span></a><div class="links"><a href="../thoughts.html">全部思维与加成（53）</a></div></section>
+<section class="cat"><a class="catname" href="../items.html"><span class="cat-icon"><img src="../assets/side/neck_tie.png" alt=""></span><span class="cat-label">物品 · Items</span></a><div class="links"><a href="../items.html">物品名称与描述（206）</a></div></section>
+<section class="cat"><a class="catname" href="../newspapers.html"><span class="cat-icon"><img src="../assets/side/book_codex_urik.png" alt=""></span><span class="cat-label">其他叙事 · Archive</span></a><div class="links"><a href="../newspapers.html">结局报刊（17）</a><a href="../archetypes.html">人物原型（4）</a><a href="../eastereggs.html">彩蛋文本（58）</a><a href="../code-groups.html">内部代码对话（11 组）</a><a href="../orphans.html">语言包独立词条（2,073）</a></div></section>
+</aside>
+      <section class="rightcol static-main">
 <nav class="crumbs" aria-label="面包屑"><a href="../index.html">主页</a><span class="sep">›</span><a href="../items.html">物品</a><span class="sep">›</span><span>特里安戈4-46</span></nav><div class="reading"><h1>特里安戈4-46</h1><div class="subtitle-en" lang="en">Triangong 4-46</div><p><img src="../app/assets/items/deserter_gun.png" alt="特里安戈4-46" style="width:78px;height:78px;object-fit:contain;border:1px solid #c8d8eb;background:#fff;padding:3px"></p><p class="meta-line">物品 · 标识 deserter_gun</p><div class="btn-row"><a class="xp-btn primary" href="../app/index.html#item/deserter_gun">在交互式档案馆查看</a><a class="xp-btn" href="../items.html">返回物品目录</a></div></div><div class="reading"><h2>描述</h2><div class="prose zh" lang="zh-CN">特里安戈4.46口径手动栓式步枪是属于穷人的狙击步枪。它不是最为可靠的枪械，但是由于极易操控的后坐力，相对还算精准，这样一来，枪手就能快速进行多次连续射击。不过这一支少了个瞄准镜……</div><div class="prose en" lang="en">The bolt-action 4.46 caliber Triangong is the poor-man&#x27;s sniper rifle. While not the most reliable of firearms, it is relatively precise due to a very manageable recoil, thus allowing the shooter to take multiple consequitive shots fast. This particular piece is missing a scope, though...</div></div>
-</main>
 <footer class="site-foot">
-  <p>馆藏文案来源于游戏数据库与官方语言包。该网站仅用于收录、查找思维、对话、物品等文案，不提供游戏攻略帮助。</p>
-  <p>总而言之，如果你还不希望被剧透，请先不要访问此网站。</p>
-  <p class="foot-links"><a href="../index.html">主页</a> · <a href="../index.html#catalog">分类目录</a> · <a href="../app/index.html#home">进入交互式档案馆</a></p>
+  <p>馆藏文案来源于游戏数据库与官方语言包。该网站仅用于收录、查找思维、对话、物品等文案，不提供游戏攻略帮助；如果你还不希望被剧透，请先不要访问本网站。</p>
+  <p class="foot-links"><a href="../index.html">主页</a>·<a href="../index.html#catalog">分类目录</a>·<a href="../app/index.html#home">交互式档案馆</a></p>
 </footer>
+      </section>
+    </div>
+    <footer class="statusbar"><span>静态阅读版 · 每篇条目均有独立网址</span><span>中文为主 / 英文对照</span><span>瑞瓦肖城档案馆</span></footer>
+  </main>
+</div>
 </body>
 </html>
