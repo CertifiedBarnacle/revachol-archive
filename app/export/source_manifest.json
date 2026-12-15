@@ -1,0 +1,49 @@
+{
+  "game": "E:/Game/DiscoElysium",
+  "sources": {
+    "englishDialogue": "DialogueDatabase (dialoguebundle)",
+    "chineseDialogue": "DialoguesLockitChinese",
+    "englishGeneral": "GeneralLockitEnglish",
+    "chineseGeneral": "GeneralLockitChinese"
+  },
+  "excluded": [
+    "物品数值加成与效果",
+    "界面按钮",
+    "设置菜单",
+    "操作教程",
+    "字体资源"
+  ],
+  "stats": {
+    "conversations": 1501,
+    "dialogueEntries": 72909,
+    "tasks": 139,
+    "firstLineTitles": 333,
+    "descriptionTitles": 717,
+    "easterEggs": 58,
+    "hiddenTexts": 15,
+    "searchableDescriptions": 729,
+    "actors": 424,
+    "characters": 127,
+    "interactables": 167,
+    "otherActors": 98,
+    "skillVariants": 4,
+    "skills": 24,
+    "attributes": 4,
+    "thoughts": 53,
+    "thoughtBonuses": 179,
+    "items": 206,
+    "newspapers": 17,
+    "areas": 20,
+    "archetypes": 4,
+    "locations": 39,
+    "orbGroups": 42,
+    "orbConversations": 790,
+    "orbEntries": 3824,
+    "orbDescriptions": 681,
+    "orbTexts": 4505,
+    "codeGroups": 11,
+    "orphanDialogueTerms": 2073,
+    "chineseDialogueTermsMatched": 72706,
+    "chineseDialogueTermsTotal": 74779
+  }
+}
