@@ -1,8 +1,0 @@
-/* 静态页补充样式：主体视觉全部复用主站 styles.css（assets/xp.css）。
-   浏览器启用脚本时隐藏先期直出内容，由主站脚本在原位渲染同一套界面。 */
-.js-ssr .static-ssr{display:none;}
-.toolbar-row a.fav{color:inherit;text-decoration:none;white-space:nowrap;}
-.toolbar-row a.fav:hover{text-decoration:underline;}
-.notice p{margin:0 0 6px;line-height:1.75;}
-.notice p:last-child{margin-bottom:0;}
-.btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;}

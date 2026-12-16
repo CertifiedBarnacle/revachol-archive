@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://certifiedbarnacle.github.io/revachol-archive/sitemap.xml
+Sitemap: https://certifiedbarnacle.github.io/sitemap.xml
